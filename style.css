@@ -41,6 +41,15 @@ rect {
   pointer-events: all;
 }
 
+rect.highlight {
+  fill: #ffe066;
+  stroke: #d49a00;
+  stroke-width: 1px;
+  rx: 3;
+  ry: 3;
+  pointer-events: none;
+}
+
 pre {
   font-size: 18px;
 }

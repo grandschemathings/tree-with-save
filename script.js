@@ -672,6 +672,9 @@ var root = d3.hierarchy(json_data);
 root.x0 = h / 2;
 root.y0 = 0;
 
+// Tracks which node (if any) is currently search-highlighted.
+var highlightedNode = null;
+
 // Toggle children: move d.children <-> d._children (our own collapsed slot).
 function toggle(d) {
   if (d.children) {
@@ -745,11 +748,13 @@ function expandAll(d) {
 }
 
 $('#expandAll').on('click', function() {
+  highlightedNode = null;
   expandAll(root);
   update(root);
 });
 
 $('#collapseAll').on('click', function() {
+  highlightedNode = null;
   applyState(root, initialState);
   update(root);
 });
@@ -827,6 +832,7 @@ function doSearch() {
     }
   }
   if (!node) return;
+  highlightedNode = node;
   applyState(root, initialState);
   expandPath(node);
   update(root);
@@ -903,6 +909,11 @@ function update(source, duration) {
       .style("fill", function(d) { return d.data.free ? "black" : "#999"; })
       .style("fill-opacity", 1e-6);
 
+  // Search-highlight backdrop; sized in the each() below and hidden when not active.
+  nodeEnter.insert("rect", "a")
+      .attr("class", "highlight")
+      .style("display", "none");
+
   nodeEnter.append("title")
       .text(function(d) { return d.data.description; });
 
@@ -923,6 +934,24 @@ function update(source, duration) {
       .transition()
       .duration(duration)
       .style("fill-opacity", 1);
+
+  // Size + show/hide the search-highlight backdrop per node.
+  nodeAll.each(function(d) {
+    var g = d3.select(this);
+    var rect = g.select("rect.highlight");
+    var textNode = g.select("text").node();
+    if (d === highlightedNode && textNode) {
+      var bbox = textNode.getBBox();
+      var pad = 4;
+      rect.attr("x", bbox.x - pad)
+          .attr("y", bbox.y - pad)
+          .attr("width", bbox.width + 2 * pad)
+          .attr("height", bbox.height + 2 * pad)
+          .style("display", null);
+    } else {
+      rect.style("display", "none");
+    }
+  });
 
   // Transition exiting nodes to the parent's new position.
   var nodeExit = node.exit().transition()
