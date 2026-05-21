@@ -26,6 +26,14 @@ html, body {
 #controls {
   background-color: #E8E9E9;
   padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#searchInput {
+  margin-left: 12px;
+  padding: 4px 8px;
+  min-width: 200px;
 }
 
 rect {

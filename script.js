@@ -502,6 +502,7 @@ var json_data = {
           "description": "Prokaryotes with peptidoglycan cell walls. Fall into three basic shape categories.",
           "url": "https://openstax.org/books/biology-2e/pages/22-2-structure-of-prokaryotes-bacteria-and-archaea",
           "free": true,
+          "icon": "bacteria-svgrepo-com.svg",
           "children": [
             {
               "name": "Cocci",
@@ -643,46 +644,59 @@ var json_data = {
 };
 
 // =============================================================================
-// D3 v3 collapsible tree layout
+// D3 v7 collapsible tree layout
 // =============================================================================
 
-var m = [20, 120, 20, 200],
-    treeEl = document.getElementById('tree'),
-    w = treeEl.clientWidth - m[1] - m[3],
-    h = treeEl.clientHeight - m[0] - m[2],
-    i = 0,
-    root;
+var m = {top: 20, right: 120, bottom: 20, left: 200};
+var treeEl = document.getElementById('tree');
+var w = treeEl.clientWidth - m.left - m.right;
+var h = treeEl.clientHeight - m.top - m.bottom;
+var nodeId = 0;
 
-var tree = d3.layout.tree()
-    .size([h, w]);
+var treeLayout = d3.tree().size([h, w]);
 
-var diagonal = d3.svg.diagonal()
-    .projection(function(d) { return [d.y, d.x]; });
+// Horizontal diagonal: x-axis is depth (d.y), y-axis is in-layer position (d.x).
+var diagonal = d3.linkHorizontal()
+    .x(function(d) { return d.y; })
+    .y(function(d) { return d.x; });
 
-var vis = d3.select("#tree").append("svg:svg")
-    .attr("width", w + m[1] + m[3])
-    .attr("height", h + m[0] + m[2])
-  .append("svg:g")
-    .attr("transform", "translate(" + m[3] + "," + m[0] + ")");
+var svg = d3.select("#tree").append("svg")
+    .attr("width", w + m.left + m.right)
+    .attr("height", h + m.top + m.bottom);
 
-root = json_data;
+var vis = svg.append("g")
+    .attr("transform", "translate(" + m.left + "," + m.top + ")");
+
+// v7 wraps the raw data in hierarchy nodes; access fields via d.data.*
+var root = d3.hierarchy(json_data);
 root.x0 = h / 2;
 root.y0 = 0;
 
-function toggleAll(d) {
+// Toggle children: move d.children <-> d._children (our own collapsed slot).
+function toggle(d) {
   if (d.children) {
-    d.children.forEach(toggleAll);
-    toggle(d);
+    d._children = d.children;
+    d.children = null;
+  } else {
+    d.children = d._children;
+    d._children = null;
+  }
+}
+
+function collapse(d) {
+  if (d.children) {
+    d._children = d.children;
+    d._children.forEach(collapse);
+    d.children = null;
   }
 }
 
 // Initialize the display to show a few nodes.
 // Collapse everything below the second level so the initial view isn't overwhelming.
-// Comment these lines out to start fully expanded.
 if (root.children) {
   root.children.forEach(function(child) {
     if (child.children) {
-      child.children.forEach(toggleAll);
+      child.children.forEach(collapse);
     }
   });
 }
@@ -694,7 +708,6 @@ var initialState = captureState(root);
 
 function captureState(d) {
   // Walk the tree and record which nodes are collapsed (have _children).
-  // Returns a nested structure mirroring the tree's shape.
   var state = { collapsed: !!d._children };
   var kids = d.children || d._children;
   if (kids) {
@@ -708,11 +721,9 @@ function applyState(d, state) {
   // forcing each node into the collapsed/expanded state we captured.
   var kids = d.children || d._children;
   if (kids && state.children) {
-    // First recurse into children while they're still attached.
     kids.forEach(function(child, i) {
       applyState(child, state.children[i]);
     });
-    // Then set this node's own collapsed state.
     if (state.collapsed) {
       d._children = kids;
       d.children = null;
@@ -724,7 +735,6 @@ function applyState(d, state) {
 }
 
 function expandAll(d) {
-  // Recursively pull every _children back into children.
   if (d._children) {
     d.children = d._children;
     d._children = null;
@@ -748,69 +758,170 @@ var resizeTimer;
 $(window).on('resize', function() {
   clearTimeout(resizeTimer);
   resizeTimer = setTimeout(function() {
-    w = treeEl.clientWidth - m[1] - m[3];
-    h = treeEl.clientHeight - m[0] - m[2];
-    tree.size([h, w]);
-    d3.select('#tree svg')
-      .attr('width', w + m[1] + m[3])
-      .attr('height', h + m[0] + m[2]);
+    w = treeEl.clientWidth - m.left - m.right;
+    h = treeEl.clientHeight - m.top - m.bottom;
+    treeLayout.size([h, w]);
+    svg.attr('height', h + m.top + m.bottom);
     update(root);
   }, 150);
 });
 
-function update(source) {
-  var duration = d3.event && d3.event.altKey ? 5000 : 500;
+// =============================================================================
+// Search: collapse to initial state, then expand the path to the chosen node.
+// =============================================================================
 
-  // Compute the new tree layout.
-  var nodes = tree.nodes(root).reverse();
+function walk(node, fn) {
+  fn(node);
+  var kids = node.children || node._children;
+  if (kids) kids.forEach(function(c) { walk(c, fn); });
+}
+
+// Build a map from autocomplete label -> hierarchy node.
+// Names that occur more than once are disambiguated with the parent name.
+var labelToNode = {};
+var nameCounts = {};
+walk(root, function(d) {
+  nameCounts[d.data.name] = (nameCounts[d.data.name] || 0) + 1;
+});
+walk(root, function(d) {
+  var label = d.data.name;
+  if (nameCounts[d.data.name] > 1) {
+    var parentName = d.parent ? d.parent.data.name : 'root';
+    label = d.data.name + ' (' + parentName + ')';
+  }
+  labelToNode[label] = d;
+});
+
+var dlist = document.getElementById('searchSuggestions');
+Object.keys(labelToNode).sort().forEach(function(label) {
+  var opt = document.createElement('option');
+  opt.value = label;
+  dlist.appendChild(opt);
+});
+
+function expandPath(node) {
+  // Walk from the node's parent up to the root, forcing each into expanded state.
+  var d = node.parent;
+  while (d) {
+    if (d._children) {
+      d.children = d._children;
+      d._children = null;
+    }
+    d = d.parent;
+  }
+}
+
+function doSearch() {
+  var q = document.getElementById('searchInput').value.trim();
+  if (!q) return;
+  var node = labelToNode[q];
+  if (!node) {
+    // Fallback: case-insensitive substring match on the plain node name.
+    var qLower = q.toLowerCase();
+    var labels = Object.keys(labelToNode);
+    for (var i = 0; i < labels.length; i++) {
+      if (labelToNode[labels[i]].data.name.toLowerCase().indexOf(qLower) !== -1) {
+        node = labelToNode[labels[i]];
+        break;
+      }
+    }
+  }
+  if (!node) return;
+  applyState(root, initialState);
+  expandPath(node);
+  update(root);
+}
+
+$('#searchBtn').on('click', doSearch);
+$('#searchInput').on('keydown', function(e) {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    doSearch();
+  } else if (e.key === 'Tab') {
+    var q = this.value.trim().toLowerCase();
+    if (!q) return;
+    var matches = Object.keys(labelToNode).filter(function(label) {
+      return label.toLowerCase().indexOf(q) !== -1;
+    });
+    if (matches.length === 1) {
+      e.preventDefault();
+      this.value = matches[0];
+      doSearch();
+    }
+  }
+});
+
+function update(source, duration) {
+  if (duration === undefined) duration = 500;
+
+  // Recompute layout. v7 mutates the hierarchy in place, setting x/y on each node.
+  treeLayout(root);
+  var nodes = root.descendants();
+  var links = root.links();
 
   // Normalize for fixed-depth.
   nodes.forEach(function(d) { d.y = d.depth * 180; });
 
-  // Update the nodes…
+  // Grow the SVG horizontally to fit content; #tree scrolls when narrower.
+  var maxY = d3.max(nodes, function(d) { return d.y; }) || 0;
+  svg.attr("width", Math.max(treeEl.clientWidth, maxY + m.left + m.right));
+
+  // ============ NODES ============
   var node = vis.selectAll("g.node")
-      .data(nodes, function(d) { return d.id || (d.id = ++i); });
+      .data(nodes, function(d) { return d.id || (d.id = ++nodeId); });
 
   // Enter any new nodes at the parent's previous position.
-  var nodeEnter = node.enter().append("svg:g")
+  var nodeEnter = node.enter().append("g")
       .attr("class", "node")
       .attr("transform", function(d) { return "translate(" + source.y0 + "," + source.x0 + ")"; })
-      .on("click", function(d) { toggle(d); update(d); });
+      .on("click", function(event, d) {
+        toggle(d);
+        update(d, event.altKey ? 5000 : 500);
+      });
 
-  nodeEnter.append("svg:circle")
+  nodeEnter.append("circle")
       .attr("r", 1e-6)
       .style("fill", function(d) { return d._children ? "lightsteelblue" : "#fff"; });
 
-  nodeEnter.append('a')
-      .attr('xlink:href', function(d) {
-        return d.url;
-      })
-      .attr('target', '_blank')
-      .append("svg:text")
+  // Optional per-node icon (any data node with an `icon` field).
+  nodeEnter.filter(function(d) { return d.data.icon; })
+      .append("image")
+      .attr("href", function(d) { return d.data.icon; })
+      .attr("x", -16)
+      .attr("y", -36)
+      .attr("width", 32)
+      .attr("height", 32);
+
+  nodeEnter.append("a")
+      .attr("href", function(d) { return d.data.url; })
+      .attr("target", "_blank")
+      .append("text")
       .attr("x", function(d) { return d.children || d._children ? -10 : 10; })
       .attr("dy", ".35em")
       .attr("text-anchor", function(d) { return d.children || d._children ? "end" : "start"; })
-      .text(function(d) { return d.name; })
-      .style('fill', function(d) {
-        return d.free ? 'black' : '#999';
-      })
+      .text(function(d) { return d.data.name; })
+      .style("fill", function(d) { return d.data.free ? "black" : "#999"; })
       .style("fill-opacity", 1e-6);
 
-  nodeEnter.append("svg:title")
-    .text(function(d) {
-      return d.description;
-    });
+  nodeEnter.append("title")
+      .text(function(d) { return d.data.description; });
 
-  // Transition nodes to their new position.
-  var nodeUpdate = node.transition()
+  // Merge enter+update, then transition together.
+  var nodeAll = node.merge(nodeEnter);
+
+  nodeAll.transition()
       .duration(duration)
       .attr("transform", function(d) { return "translate(" + d.y + "," + d.x + ")"; });
 
-  nodeUpdate.select("circle")
+  nodeAll.select("circle")
+      .transition()
+      .duration(duration)
       .attr("r", 6)
       .style("fill", function(d) { return d._children ? "lightsteelblue" : "#fff"; });
 
-  nodeUpdate.select("text")
+  nodeAll.select("text")
+      .transition()
+      .duration(duration)
       .style("fill-opacity", 1);
 
   // Transition exiting nodes to the parent's new position.
@@ -825,27 +936,24 @@ function update(source) {
   nodeExit.select("text")
       .style("fill-opacity", 1e-6);
 
-  // Update the links…
+  // ============ LINKS ============
   var link = vis.selectAll("path.link")
-      .data(tree.links(nodes), function(d) { return d.target.id; });
+      .data(links, function(d) { return d.target.id; });
 
   // Enter any new links at the parent's previous position.
-  link.enter().insert("svg:path", "g")
+  var linkEnter = link.enter().insert("path", "g")
       .attr("class", "link")
       .attr("d", function(d) {
         var o = {x: source.x0, y: source.y0};
         return diagonal({source: o, target: o});
-      })
-    .transition()
+      });
+
+  // Transition enter+update links to their new position.
+  link.merge(linkEnter).transition()
       .duration(duration)
       .attr("d", diagonal);
 
-  // Transition links to their new position.
-  link.transition()
-      .duration(duration)
-      .attr("d", diagonal);
-
-  // Transition exiting nodes to the parent's new position.
+  // Transition exiting links to the parent's new position.
   link.exit().transition()
       .duration(duration)
       .attr("d", function(d) {
@@ -859,17 +967,6 @@ function update(source) {
     d.x0 = d.x;
     d.y0 = d.y;
   });
-}
-
-// Toggle children.
-function toggle(d) {
-  if (d.children) {
-    d._children = d.children;
-    d.children = null;
-  } else {
-    d.children = d._children;
-    d._children = null;
-  }
 }
 
 $('#credits').on('click', function() {
@@ -887,9 +984,13 @@ $('#creditsModal').on('click', function(e) {
   }
 });
 
-// Close on Escape key
+// Close on Escape; "/" jumps focus to the search box (unless already in an input).
 $(document).on('keydown', function(e) {
   if (e.key === 'Escape') {
     $('#creditsModal').hide();
+  } else if (e.key === '/' && !$(e.target).is('input, textarea')
+             && !$('#creditsModal').is(':visible')) {
+    e.preventDefault();
+    $('#searchInput').focus();
   }
 });

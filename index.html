@@ -9,7 +9,7 @@
   </head>
     
   <body>
-  <script src="https://d3js.org/d3.v3.min.js" charset="utf-8"></script>
+  <script src="https://d3js.org/d3.v7.min.js" charset="utf-8"></script>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
 <div id="page">
   <div id="pageHeader">Cell types from OpenStax Biology 2e</div>
@@ -19,6 +19,9 @@
     <button id="expandAll" type="button">Expand All</button>
     <button id="collapseAll" type="button">Collapse All</button>
     <button id="credits" type="button">Credits</button>
+    <input id="searchInput" list="searchSuggestions" type="text" placeholder="Find node…" autocomplete="off">
+    <datalist id="searchSuggestions"></datalist>
+    <button id="searchBtn" type="button">Find</button>
   </div>
 </div>
 
