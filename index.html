@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Tree with Save</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <script src="https://d3js.org/d3.v3.min.js" charset="utf-8"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+<div id="page">
+  <div id="pageHeader">Cell types from OpenStax Biology 2e</div>
+  <div id="tree">
+  </div>
+  <div id="controls">
+    <button id="expandAll" type="button">Expand All</button>
+    <button id="collapseAll" type="button">Collapse All</button>
+    <button id="credits" type="button">Credits</button>
+  </div>
+</div>
+
+<div id="creditsModal" class="modal-overlay" style="display:none;">
+  <div class="modal-content">
+    <button id="closeCredits" type="button" class="modal-close">&times;</button>
+    <h2>Credits &amp; Attribution</h2>
+    <p>Cell type hierarchy data extracted from:</p>
+    <p>
+      <strong>Biology 2e</strong><br>
+      Mary Ann Clark, Matthew Douglas, Jung Choi<br>
+      Publisher: OpenStax, Rice University<br>
+      Publication date: March 28, 2018
+    </p>
+    <p>
+      Source chapters: 4.2 (Prokaryotic Cells), 4.3 (Eukaryotic Cells),
+      22.2 (Structure of Prokaryotes), 23 (Protists),
+      24.1&ndash;24.2 (Fungi), 30.2 (Stems), 33.2 (Animal Primary Tissues).
+    </p>
+    <p>
+      Access for free at
+      <a href="https://openstax.org/books/biology-2e/pages/1-introduction" target="_blank" rel="noopener">
+        openstax.org/books/biology-2e
+      </a>
+    </p>
+    <p>
+      Textbook content licensed under
+      <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">
+        Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+      </a>.
+      This visualization is a derivative work and is offered under the same license.
+    </p>
+    <hr>
+    <p style="font-size: 0.9em; color: #666;">
+      Tree visualization built with
+      <a href="https://d3js.org/" target="_blank" rel="noopener">D3.js</a>.
+    </p>
+  </div>
+</div>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>

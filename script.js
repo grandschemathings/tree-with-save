@@ -1,0 +1,895 @@
+// =============================================================================
+// Cell types hierarchy extracted from OpenStax Biology 2e
+// (Clark, Douglas, Choi) — chapters 4, 22, 23, 24, 30, 33
+// Licensed CC BY-NC-SA 4.0
+// Access for free at https://openstax.org/books/biology-2e/pages/1-introduction
+// =============================================================================
+
+var json_data = {
+  "name": "Cell",
+  "description": "All living organisms are composed of cells. Source: OpenStax Biology 2e, CC BY-NC-SA 4.0",
+  "url": "https://openstax.org/books/biology-2e/pages/1-introduction",
+  "free": true,
+  "children": [
+    {
+      "name": "Eukaryotes",
+      "description": "Cells with a membrane-bound nucleus and other organelles. Includes animals, plants, fungi, and protists.",
+      "url": "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells",
+      "free": true,
+      "children": [
+        {
+          "name": "Animal Cells",
+          "description": "Animal tissues fall into four primary types: epithelial, connective, muscle, and nervous.",
+          "url": "https://openstax.org/books/biology-2e/pages/33-2-animal-primary-tissues",
+          "free": true,
+          "children": [
+            {
+              "name": "Epithelial",
+              "description": "Cover the outside of organs and line internal lumens. Classified by cell shape and number of layers.",
+              "url": "https://openstax.org/books/biology-2e/pages/33-2-animal-primary-tissues",
+              "free": true,
+              "children": [
+                {
+                  "name": "Simple",
+                  "description": "Single layer of epithelial cells.",
+                  "url": "https://openstax.org/books/biology-2e/pages/33-2-animal-primary-tissues",
+                  "free": true,
+                  "children": [
+                    {
+                      "name": "Squamous",
+                      "description": "Flat, irregular round shape. Found in lung alveoli and capillaries.",
+                      "url": "https://openstax.org/books/biology-2e/pages/33-2-animal-primary-tissues",
+                      "free": true
+                    },
+                    {
+                      "name": "Cuboidal",
+                      "description": "Cube shaped with central nucleus. Found in glands and renal tubules.",
+                      "url": "https://openstax.org/books/biology-2e/pages/33-2-animal-primary-tissues",
+                      "free": true
+                    },
+                    {
+                      "name": "Columnar",
+                      "description": "Tall, narrow, nucleus toward base. Found in the digestive tract.",
+                      "url": "https://openstax.org/books/biology-2e/pages/33-2-animal-primary-tissues",
+                      "free": true
+                    }
+                  ]
+                },
+                {
+                  "name": "Stratified",
+                  "description": "Multiple layers of epithelial cells.",
+                  "url": "https://openstax.org/books/biology-2e/pages/33-2-animal-primary-tissues",
+                  "free": true,
+                  "children": [
+                    {
+                      "name": "Squamous",
+                      "description": "Stratified squamous found in skin, mouth, vagina.",
+                      "url": "https://openstax.org/books/biology-2e/pages/33-2-animal-primary-tissues",
+                      "free": true
+                    },
+                    {
+                      "name": "Cuboidal",
+                      "description": "Stratified cuboidal found in some glandular ducts.",
+                      "url": "https://openstax.org/books/biology-2e/pages/33-2-animal-primary-tissues",
+                      "free": true
+                    },
+                    {
+                      "name": "Columnar",
+                      "description": "Stratified columnar found in parts of the male urethra.",
+                      "url": "https://openstax.org/books/biology-2e/pages/33-2-animal-primary-tissues",
+                      "free": true
+                    }
+                  ]
+                },
+                {
+                  "name": "Pseudostratified",
+                  "description": "Appears stratified but is a single layer. Found in respiratory tract.",
+                  "url": "https://openstax.org/books/biology-2e/pages/33-2-animal-primary-tissues",
+                  "free": true
+                },
+                {
+                  "name": "Transitional",
+                  "description": "Round cells, simple but appear stratified. Found in urinary bladder.",
+                  "url": "https://openstax.org/books/biology-2e/pages/33-2-animal-primary-tissues",
+                  "free": true
+                }
+              ]
+            },
+            {
+              "name": "Connective",
+              "description": "Bind, support, and protect organs. Composed of cells and an extracellular matrix.",
+              "url": "https://openstax.org/books/biology-2e/pages/33-2-animal-primary-tissues",
+              "free": true,
+              "children": [
+                {
+                  "name": "Loose connective",
+                  "description": "Loosely woven collagen and elastic fibers, secreted by fibroblasts.",
+                  "url": "https://openstax.org/books/biology-2e/pages/33-2-animal-primary-tissues",
+                  "free": true
+                },
+                {
+                  "name": "Fibrous connective",
+                  "description": "Large amounts of collagen fibers, few cells. Arranged regularly or irregularly.",
+                  "url": "https://openstax.org/books/biology-2e/pages/33-2-animal-primary-tissues",
+                  "free": true,
+                  "children": [
+                    {
+                      "name": "Regular",
+                      "description": "Strands lined up in parallel. Found in tendons and ligaments.",
+                      "url": "https://openstax.org/books/biology-2e/pages/33-2-animal-primary-tissues",
+                      "free": true
+                    },
+                    {
+                      "name": "Irregular",
+                      "description": "Arranged irregularly for stress from all directions. Found in the dermis.",
+                      "url": "https://openstax.org/books/biology-2e/pages/33-2-animal-primary-tissues",
+                      "free": true
+                    }
+                  ]
+                },
+                {
+                  "name": "Cartilage",
+                  "description": "Connective tissue with chondrocytes embedded in a matrix.",
+                  "url": "https://openstax.org/books/biology-2e/pages/33-2-animal-primary-tissues",
+                  "free": true,
+                  "children": [
+                    {
+                      "name": "Hyaline",
+                      "description": "Most common cartilage. Found at ends of bones and in the trachea.",
+                      "url": "https://openstax.org/books/biology-2e/pages/33-2-animal-primary-tissues",
+                      "free": true
+                    },
+                    {
+                      "name": "Fibrocartilage",
+                      "description": "Tough cartilage with abundant collagen. Found in intervertebral discs.",
+                      "url": "https://openstax.org/books/biology-2e/pages/33-2-animal-primary-tissues",
+                      "free": true
+                    },
+                    {
+                      "name": "Elastic",
+                      "description": "Contains elastic fibers. Found in the outer ear and larynx.",
+                      "url": "https://openstax.org/books/biology-2e/pages/33-2-animal-primary-tissues",
+                      "free": true
+                    }
+                  ]
+                },
+                {
+                  "name": "Bone",
+                  "description": "Rigid connective tissue with osteocytes in a calcified matrix.",
+                  "url": "https://openstax.org/books/biology-2e/pages/33-2-animal-primary-tissues",
+                  "free": true,
+                  "children": [
+                    {
+                      "name": "Compact",
+                      "description": "Dense bone tissue organized into osteons. Forms the outer layer of bones.",
+                      "url": "https://openstax.org/books/biology-2e/pages/33-2-animal-primary-tissues",
+                      "free": true
+                    },
+                    {
+                      "name": "Spongy",
+                      "description": "Porous bone tissue with trabeculae. Found at the ends of long bones.",
+                      "url": "https://openstax.org/books/biology-2e/pages/33-2-animal-primary-tissues",
+                      "free": true
+                    }
+                  ]
+                },
+                {
+                  "name": "Blood",
+                  "description": "Fluid connective tissue with cells suspended in plasma.",
+                  "url": "https://openstax.org/books/biology-2e/pages/33-2-animal-primary-tissues",
+                  "free": true,
+                  "children": [
+                    {
+                      "name": "Erythrocytes",
+                      "description": "Red blood cells. Carry oxygen via hemoglobin.",
+                      "url": "https://openstax.org/books/biology-2e/pages/33-2-animal-primary-tissues",
+                      "free": true
+                    },
+                    {
+                      "name": "Leukocytes",
+                      "description": "White blood cells. Defend against infection.",
+                      "url": "https://openstax.org/books/biology-2e/pages/33-2-animal-primary-tissues",
+                      "free": true
+                    },
+                    {
+                      "name": "Platelets",
+                      "description": "Cell fragments involved in blood clotting.",
+                      "url": "https://openstax.org/books/biology-2e/pages/33-2-animal-primary-tissues",
+                      "free": true
+                    }
+                  ]
+                },
+                {
+                  "name": "Adipose",
+                  "description": "Fat tissue. Considered connective even though it lacks fibroblasts and a true matrix.",
+                  "url": "https://openstax.org/books/biology-2e/pages/33-2-animal-primary-tissues",
+                  "free": true
+                }
+              ]
+            },
+            {
+              "name": "Muscle",
+              "description": "Tissue specialized for contraction. Three types in vertebrates.",
+              "url": "https://openstax.org/books/biology-2e/pages/33-2-animal-primary-tissues",
+              "free": true,
+              "children": [
+                {
+                  "name": "Skeletal",
+                  "description": "Striated, voluntary muscle attached to bones. Multinucleate cells.",
+                  "url": "https://openstax.org/books/biology-2e/pages/33-2-animal-primary-tissues",
+                  "free": true
+                },
+                {
+                  "name": "Smooth",
+                  "description": "Non-striated, involuntary muscle. Found in walls of organs and blood vessels.",
+                  "url": "https://openstax.org/books/biology-2e/pages/33-2-animal-primary-tissues",
+                  "free": true
+                },
+                {
+                  "name": "Cardiac",
+                  "description": "Striated, involuntary muscle found only in the heart. Single centrally located nucleus.",
+                  "url": "https://openstax.org/books/biology-2e/pages/33-2-animal-primary-tissues",
+                  "free": true
+                }
+              ]
+            },
+            {
+              "name": "Nervous",
+              "description": "Specialized cells that receive and transmit electrical impulses.",
+              "url": "https://openstax.org/books/biology-2e/pages/33-2-animal-primary-tissues",
+              "free": true,
+              "children": [
+                {
+                  "name": "Neurons",
+                  "description": "Excitable cells that transmit electrical signals.",
+                  "url": "https://openstax.org/books/biology-2e/pages/33-2-animal-primary-tissues",
+                  "free": true
+                },
+                {
+                  "name": "Glial cells",
+                  "description": "Support cells of the nervous system.",
+                  "url": "https://openstax.org/books/biology-2e/pages/33-2-animal-primary-tissues",
+                  "free": true,
+                  "children": [
+                    {
+                      "name": "Astrocytes",
+                      "description": "Star-shaped glia. Provide structural and metabolic support in the CNS.",
+                      "url": "https://openstax.org/books/biology-2e/pages/33-2-animal-primary-tissues",
+                      "free": true
+                    },
+                    {
+                      "name": "Oligodendrocytes",
+                      "description": "Produce myelin sheaths around CNS axons.",
+                      "url": "https://openstax.org/books/biology-2e/pages/33-2-animal-primary-tissues",
+                      "free": true
+                    },
+                    {
+                      "name": "Microglia",
+                      "description": "Immune cells of the central nervous system.",
+                      "url": "https://openstax.org/books/biology-2e/pages/33-2-animal-primary-tissues",
+                      "free": true
+                    },
+                    {
+                      "name": "Schwann cells",
+                      "description": "Produce myelin sheaths around peripheral nervous system axons.",
+                      "url": "https://openstax.org/books/biology-2e/pages/33-2-animal-primary-tissues",
+                      "free": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Plant Cells",
+          "description": "Plant tissues include simple (parenchyma, collenchyma, sclerenchyma) and complex (xylem, phloem) types.",
+          "url": "https://openstax.org/books/biology-2e/pages/30-2-stems",
+          "free": true,
+          "children": [
+            {
+              "name": "Parenchyma",
+              "description": "Most common plant cell. Thin-walled, alive at maturity. Site of photosynthesis and storage.",
+              "url": "https://openstax.org/books/biology-2e/pages/30-2-stems",
+              "free": true
+            },
+            {
+              "name": "Collenchyma",
+              "description": "Elongated cells with unevenly thickened walls. Provide flexible support. The 'strings' in celery.",
+              "url": "https://openstax.org/books/biology-2e/pages/30-2-stems",
+              "free": true
+            },
+            {
+              "name": "Sclerenchyma",
+              "description": "Support cells, many dead at maturity. Walls thickened with lignin.",
+              "url": "https://openstax.org/books/biology-2e/pages/30-2-stems",
+              "free": true,
+              "children": [
+                {
+                  "name": "Fibers",
+                  "description": "Long, slender sclerenchyma cells. Used by humans to make linen and rope.",
+                  "url": "https://openstax.org/books/biology-2e/pages/30-2-stems",
+                  "free": true
+                },
+                {
+                  "name": "Sclereids",
+                  "description": "Smaller, irregularly shaped sclerenchyma cells. Give pears their gritty texture.",
+                  "url": "https://openstax.org/books/biology-2e/pages/30-2-stems",
+                  "free": true
+                }
+              ]
+            },
+            {
+              "name": "Xylem",
+              "description": "Complex vascular tissue that conducts water and minerals from roots upward.",
+              "url": "https://openstax.org/books/biology-2e/pages/30-2-stems",
+              "free": true,
+              "children": [
+                {
+                  "name": "Tracheids",
+                  "description": "Long, tapered xylem cells with lignified secondary walls. Dead at maturity.",
+                  "url": "https://openstax.org/books/biology-2e/pages/30-2-stems",
+                  "free": true
+                },
+                {
+                  "name": "Vessel elements",
+                  "description": "Shorter than tracheids, with thinner walls and perforation plates. Dead at maturity.",
+                  "url": "https://openstax.org/books/biology-2e/pages/30-2-stems",
+                  "free": true
+                },
+                {
+                  "name": "Xylem parenchyma",
+                  "description": "Living parenchyma cells within the xylem. Involved in storage.",
+                  "url": "https://openstax.org/books/biology-2e/pages/30-2-stems",
+                  "free": true
+                },
+                {
+                  "name": "Xylem fibers",
+                  "description": "Sclerenchyma fibers within the xylem. Provide additional support.",
+                  "url": "https://openstax.org/books/biology-2e/pages/30-2-stems",
+                  "free": true
+                }
+              ]
+            },
+            {
+              "name": "Phloem",
+              "description": "Complex vascular tissue that transports sugars and organic compounds.",
+              "url": "https://openstax.org/books/biology-2e/pages/30-2-stems",
+              "free": true,
+              "children": [
+                {
+                  "name": "Sieve-tube cells",
+                  "description": "Form long sieve tubes that transport sugars. Alive at maturity but lack a nucleus.",
+                  "url": "https://openstax.org/books/biology-2e/pages/30-2-stems",
+                  "free": true
+                },
+                {
+                  "name": "Companion cells",
+                  "description": "Provide metabolic support to adjacent sieve-tube cells.",
+                  "url": "https://openstax.org/books/biology-2e/pages/30-2-stems",
+                  "free": true
+                },
+                {
+                  "name": "Phloem parenchyma",
+                  "description": "Parenchyma cells within the phloem. Involved in storage and lateral transport.",
+                  "url": "https://openstax.org/books/biology-2e/pages/30-2-stems",
+                  "free": true
+                },
+                {
+                  "name": "Phloem fibers",
+                  "description": "Sclerenchyma fibers within the phloem. Provide structural support.",
+                  "url": "https://openstax.org/books/biology-2e/pages/30-2-stems",
+                  "free": true
+                }
+              ]
+            },
+            {
+              "name": "Epidermal",
+              "description": "Dermal tissue. Covers and protects the plant body; in leaves, contains stomata for gas exchange.",
+              "url": "https://openstax.org/books/biology-2e/pages/30-2-stems",
+              "free": true
+            }
+          ]
+        },
+        {
+          "name": "Fungal Cells",
+          "description": "Eukaryotic cells with chitin cell walls. Most fungi are multicellular with hyphae forming a mycelium.",
+          "url": "https://openstax.org/books/biology-2e/pages/24-1-characteristics-of-fungi",
+          "free": true,
+          "children": [
+            {
+              "name": "Hyphae",
+              "description": "Filamentous structures that make up the body (mycelium) of most fungi.",
+              "url": "https://openstax.org/books/biology-2e/pages/24-1-characteristics-of-fungi",
+              "free": true,
+              "children": [
+                {
+                  "name": "Septate",
+                  "description": "Hyphae divided into separate cells by endwalls called septa.",
+                  "url": "https://openstax.org/books/biology-2e/pages/24-1-characteristics-of-fungi",
+                  "free": true
+                },
+                {
+                  "name": "Coenocytic",
+                  "description": "Aseptate hyphae forming a large multinucleate cell. Found in Zygomycota.",
+                  "url": "https://openstax.org/books/biology-2e/pages/24-1-characteristics-of-fungi",
+                  "free": true
+                }
+              ]
+            },
+            {
+              "name": "Yeast",
+              "description": "Unicellular fungi. Reproduce by budding. Includes Saccharomyces (brewing, baking) and Candida.",
+              "url": "https://openstax.org/books/biology-2e/pages/24-1-characteristics-of-fungi",
+              "free": true
+            },
+            {
+              "name": "By phylum",
+              "description": "Fungi are classified into five major phyla.",
+              "url": "https://openstax.org/books/biology-2e/pages/24-2-classifications-of-fungi",
+              "free": true,
+              "children": [
+                {
+                  "name": "Chytridiomycota",
+                  "description": "Chytrids. Aquatic fungi with flagellated zoospores.",
+                  "url": "https://openstax.org/books/biology-2e/pages/24-2-classifications-of-fungi",
+                  "free": true
+                },
+                {
+                  "name": "Zygomycota",
+                  "description": "Zygote fungi. Includes bread molds like Rhizopus. Have coenocytic hyphae.",
+                  "url": "https://openstax.org/books/biology-2e/pages/24-2-classifications-of-fungi",
+                  "free": true
+                },
+                {
+                  "name": "Glomeromycota",
+                  "description": "Form arbuscular mycorrhizae with plant roots.",
+                  "url": "https://openstax.org/books/biology-2e/pages/24-2-classifications-of-fungi",
+                  "free": true
+                },
+                {
+                  "name": "Ascomycota",
+                  "description": "Sac fungi. Produce spores in asci. Includes Penicillium, morels, and yeasts.",
+                  "url": "https://openstax.org/books/biology-2e/pages/24-2-classifications-of-fungi",
+                  "free": true
+                },
+                {
+                  "name": "Basidiomycota",
+                  "description": "Club fungi. Produce spores on basidia. Includes mushrooms, puffballs, and rusts.",
+                  "url": "https://openstax.org/books/biology-2e/pages/24-2-classifications-of-fungi",
+                  "free": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Protists",
+          "description": "Eukaryotic microorganisms that are not animals, plants, or fungi. A polyphyletic grouping.",
+          "url": "https://openstax.org/books/biology-2e/pages/23-1-eukaryotic-origins",
+          "free": true,
+          "children": [
+            {
+              "name": "Protozoa",
+              "description": "Animal-like protists. Heterotrophic and motile. Includes amoebas and paramecia.",
+              "url": "https://openstax.org/books/biology-2e/pages/23-3-groups-of-protists",
+              "free": true
+            },
+            {
+              "name": "Algae",
+              "description": "Plant-like protists. Photosynthetic. Includes diatoms, red algae, and green algae.",
+              "url": "https://openstax.org/books/biology-2e/pages/23-3-groups-of-protists",
+              "free": true
+            },
+            {
+              "name": "Slime molds & water molds",
+              "description": "Fungus-like protists. Decomposers and parasites.",
+              "url": "https://openstax.org/books/biology-2e/pages/23-3-groups-of-protists",
+              "free": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Prokaryotes",
+      "description": "Single-celled organisms lacking a nucleus or other membrane-bound organelles. Domains Bacteria and Archaea.",
+      "url": "https://openstax.org/books/biology-2e/pages/4-2-prokaryotic-cells",
+      "free": true,
+      "children": [
+        {
+          "name": "Bacteria",
+          "description": "Prokaryotes with peptidoglycan cell walls. Fall into three basic shape categories.",
+          "url": "https://openstax.org/books/biology-2e/pages/22-2-structure-of-prokaryotes-bacteria-and-archaea",
+          "free": true,
+          "children": [
+            {
+              "name": "Cocci",
+              "description": "Spherical bacteria.",
+              "url": "https://openstax.org/books/biology-2e/pages/22-2-structure-of-prokaryotes-bacteria-and-archaea",
+              "free": true,
+              "children": [
+                {
+                  "name": "Staphylococcus aureus",
+                  "description": "Spherical Gram-positive bacterium. Common cause of skin infections.",
+                  "url": "https://openstax.org/books/biology-2e/pages/22-2-structure-of-prokaryotes-bacteria-and-archaea",
+                  "free": true
+                },
+                {
+                  "name": "Streptococcus",
+                  "description": "Spherical Gram-positive bacteria that form chains. Cause strep throat and pneumonia.",
+                  "url": "https://openstax.org/books/biology-2e/pages/22-2-structure-of-prokaryotes-bacteria-and-archaea",
+                  "free": true
+                },
+                {
+                  "name": "Chlamydia trachomatis",
+                  "description": "Obligate intracellular bacterium. Cause of common sexually transmitted infection.",
+                  "url": "https://openstax.org/books/biology-2e/pages/22-2-structure-of-prokaryotes-bacteria-and-archaea",
+                  "free": true
+                }
+              ]
+            },
+            {
+              "name": "Bacilli",
+              "description": "Rod-shaped bacteria.",
+              "url": "https://openstax.org/books/biology-2e/pages/22-2-structure-of-prokaryotes-bacteria-and-archaea",
+              "free": true,
+              "children": [
+                {
+                  "name": "Escherichia coli",
+                  "description": "Gram-negative gut bacterium. Most strains harmless; some cause disease.",
+                  "url": "https://openstax.org/books/biology-2e/pages/22-2-structure-of-prokaryotes-bacteria-and-archaea",
+                  "free": true
+                },
+                {
+                  "name": "Clostridium difficile",
+                  "description": "Gram-positive, spore-forming bacterium. Cause of severe gut infections.",
+                  "url": "https://openstax.org/books/biology-2e/pages/22-2-structure-of-prokaryotes-bacteria-and-archaea",
+                  "free": true
+                },
+                {
+                  "name": "Salmonella",
+                  "description": "Gram-negative bacteria. Cause of foodborne illness.",
+                  "url": "https://openstax.org/books/biology-2e/pages/22-2-structure-of-prokaryotes-bacteria-and-archaea",
+                  "free": true
+                }
+              ]
+            },
+            {
+              "name": "Spirilli",
+              "description": "Spiral-shaped bacteria.",
+              "url": "https://openstax.org/books/biology-2e/pages/22-2-structure-of-prokaryotes-bacteria-and-archaea",
+              "free": true,
+              "children": [
+                {
+                  "name": "Treponema pallidum",
+                  "description": "Spirochete bacterium. Cause of syphilis.",
+                  "url": "https://openstax.org/books/biology-2e/pages/22-2-structure-of-prokaryotes-bacteria-and-archaea",
+                  "free": true
+                },
+                {
+                  "name": "Spirillum minus",
+                  "description": "Spiral bacterium. Cause of rat-bite fever.",
+                  "url": "https://openstax.org/books/biology-2e/pages/22-2-structure-of-prokaryotes-bacteria-and-archaea",
+                  "free": true
+                },
+                {
+                  "name": "Vibrio cholerae",
+                  "description": "Comma-shaped bacterium. Cause of cholera.",
+                  "url": "https://openstax.org/books/biology-2e/pages/22-2-structure-of-prokaryotes-bacteria-and-archaea",
+                  "free": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Archaea",
+          "description": "Prokaryotes distinct from bacteria in membrane lipids and cell wall composition. Four phyla.",
+          "url": "https://openstax.org/books/biology-2e/pages/22-2-structure-of-prokaryotes-bacteria-and-archaea",
+          "free": true,
+          "children": [
+            {
+              "name": "Korarchaeota",
+              "description": "Proposed phylum. Known only from environmental DNA samples in hot springs.",
+              "url": "https://openstax.org/books/biology-2e/pages/22-2-structure-of-prokaryotes-bacteria-and-archaea",
+              "free": true
+            },
+            {
+              "name": "Euryarchaeota",
+              "description": "Includes methanogens and extreme halophiles.",
+              "url": "https://openstax.org/books/biology-2e/pages/22-2-structure-of-prokaryotes-bacteria-and-archaea",
+              "free": true,
+              "children": [
+                {
+                  "name": "Methanogens",
+                  "description": "Produce methane as a metabolic byproduct. Found in anaerobic environments.",
+                  "url": "https://openstax.org/books/biology-2e/pages/22-2-structure-of-prokaryotes-bacteria-and-archaea",
+                  "free": true
+                },
+                {
+                  "name": "Halobacteria",
+                  "description": "Extreme halophiles. Includes Natronomonas, found in soda lakes.",
+                  "url": "https://openstax.org/books/biology-2e/pages/22-2-structure-of-prokaryotes-bacteria-and-archaea",
+                  "free": true
+                }
+              ]
+            },
+            {
+              "name": "Crenarchaeota",
+              "description": "Includes many thermophiles and hyperthermophiles.",
+              "url": "https://openstax.org/books/biology-2e/pages/22-2-structure-of-prokaryotes-bacteria-and-archaea",
+              "free": true,
+              "children": [
+                {
+                  "name": "Thermophiles",
+                  "description": "Thrive in high-temperature environments. Includes Pyrobaculum.",
+                  "url": "https://openstax.org/books/biology-2e/pages/22-2-structure-of-prokaryotes-bacteria-and-archaea",
+                  "free": true
+                }
+              ]
+            },
+            {
+              "name": "Nanoarchaeota",
+              "description": "Tiny archaea (nano = dwarf). The first discovered, Nanoarchaeum equitans, lives on another archaeon.",
+              "url": "https://openstax.org/books/biology-2e/pages/22-2-structure-of-prokaryotes-bacteria-and-archaea",
+              "free": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+};
+
+// =============================================================================
+// D3 v3 collapsible tree layout
+// =============================================================================
+
+var m = [20, 120, 20, 200],
+    treeEl = document.getElementById('tree'),
+    w = treeEl.clientWidth - m[1] - m[3],
+    h = treeEl.clientHeight - m[0] - m[2],
+    i = 0,
+    root;
+
+var tree = d3.layout.tree()
+    .size([h, w]);
+
+var diagonal = d3.svg.diagonal()
+    .projection(function(d) { return [d.y, d.x]; });
+
+var vis = d3.select("#tree").append("svg:svg")
+    .attr("width", w + m[1] + m[3])
+    .attr("height", h + m[0] + m[2])
+  .append("svg:g")
+    .attr("transform", "translate(" + m[3] + "," + m[0] + ")");
+
+root = json_data;
+root.x0 = h / 2;
+root.y0 = 0;
+
+function toggleAll(d) {
+  if (d.children) {
+    d.children.forEach(toggleAll);
+    toggle(d);
+  }
+}
+
+// Initialize the display to show a few nodes.
+// Collapse everything below the second level so the initial view isn't overwhelming.
+// Comment these lines out to start fully expanded.
+if (root.children) {
+  root.children.forEach(function(child) {
+    if (child.children) {
+      child.children.forEach(toggleAll);
+    }
+  });
+}
+
+update(root);
+// Capture the initial state of the tree on first load,
+// so "Collapse All" can restore exactly what the user saw at startup.
+var initialState = captureState(root);
+
+function captureState(d) {
+  // Walk the tree and record which nodes are collapsed (have _children).
+  // Returns a nested structure mirroring the tree's shape.
+  var state = { collapsed: !!d._children };
+  var kids = d.children || d._children;
+  if (kids) {
+    state.children = kids.map(captureState);
+  }
+  return state;
+}
+
+function applyState(d, state) {
+  // Walk the tree and the saved state in parallel,
+  // forcing each node into the collapsed/expanded state we captured.
+  var kids = d.children || d._children;
+  if (kids && state.children) {
+    // First recurse into children while they're still attached.
+    kids.forEach(function(child, i) {
+      applyState(child, state.children[i]);
+    });
+    // Then set this node's own collapsed state.
+    if (state.collapsed) {
+      d._children = kids;
+      d.children = null;
+    } else {
+      d.children = kids;
+      d._children = null;
+    }
+  }
+}
+
+function expandAll(d) {
+  // Recursively pull every _children back into children.
+  if (d._children) {
+    d.children = d._children;
+    d._children = null;
+  }
+  if (d.children) {
+    d.children.forEach(expandAll);
+  }
+}
+
+$('#expandAll').on('click', function() {
+  expandAll(root);
+  update(root);
+});
+
+$('#collapseAll').on('click', function() {
+  applyState(root, initialState);
+  update(root);
+});
+
+var resizeTimer;
+$(window).on('resize', function() {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(function() {
+    w = treeEl.clientWidth - m[1] - m[3];
+    h = treeEl.clientHeight - m[0] - m[2];
+    tree.size([h, w]);
+    d3.select('#tree svg')
+      .attr('width', w + m[1] + m[3])
+      .attr('height', h + m[0] + m[2]);
+    update(root);
+  }, 150);
+});
+
+function update(source) {
+  var duration = d3.event && d3.event.altKey ? 5000 : 500;
+
+  // Compute the new tree layout.
+  var nodes = tree.nodes(root).reverse();
+
+  // Normalize for fixed-depth.
+  nodes.forEach(function(d) { d.y = d.depth * 180; });
+
+  // Update the nodes…
+  var node = vis.selectAll("g.node")
+      .data(nodes, function(d) { return d.id || (d.id = ++i); });
+
+  // Enter any new nodes at the parent's previous position.
+  var nodeEnter = node.enter().append("svg:g")
+      .attr("class", "node")
+      .attr("transform", function(d) { return "translate(" + source.y0 + "," + source.x0 + ")"; })
+      .on("click", function(d) { toggle(d); update(d); });
+
+  nodeEnter.append("svg:circle")
+      .attr("r", 1e-6)
+      .style("fill", function(d) { return d._children ? "lightsteelblue" : "#fff"; });
+
+  nodeEnter.append('a')
+      .attr('xlink:href', function(d) {
+        return d.url;
+      })
+      .attr('target', '_blank')
+      .append("svg:text")
+      .attr("x", function(d) { return d.children || d._children ? -10 : 10; })
+      .attr("dy", ".35em")
+      .attr("text-anchor", function(d) { return d.children || d._children ? "end" : "start"; })
+      .text(function(d) { return d.name; })
+      .style('fill', function(d) {
+        return d.free ? 'black' : '#999';
+      })
+      .style("fill-opacity", 1e-6);
+
+  nodeEnter.append("svg:title")
+    .text(function(d) {
+      return d.description;
+    });
+
+  // Transition nodes to their new position.
+  var nodeUpdate = node.transition()
+      .duration(duration)
+      .attr("transform", function(d) { return "translate(" + d.y + "," + d.x + ")"; });
+
+  nodeUpdate.select("circle")
+      .attr("r", 6)
+      .style("fill", function(d) { return d._children ? "lightsteelblue" : "#fff"; });
+
+  nodeUpdate.select("text")
+      .style("fill-opacity", 1);
+
+  // Transition exiting nodes to the parent's new position.
+  var nodeExit = node.exit().transition()
+      .duration(duration)
+      .attr("transform", function(d) { return "translate(" + source.y + "," + source.x + ")"; })
+      .remove();
+
+  nodeExit.select("circle")
+      .attr("r", 1e-6);
+
+  nodeExit.select("text")
+      .style("fill-opacity", 1e-6);
+
+  // Update the links…
+  var link = vis.selectAll("path.link")
+      .data(tree.links(nodes), function(d) { return d.target.id; });
+
+  // Enter any new links at the parent's previous position.
+  link.enter().insert("svg:path", "g")
+      .attr("class", "link")
+      .attr("d", function(d) {
+        var o = {x: source.x0, y: source.y0};
+        return diagonal({source: o, target: o});
+      })
+    .transition()
+      .duration(duration)
+      .attr("d", diagonal);
+
+  // Transition links to their new position.
+  link.transition()
+      .duration(duration)
+      .attr("d", diagonal);
+
+  // Transition exiting nodes to the parent's new position.
+  link.exit().transition()
+      .duration(duration)
+      .attr("d", function(d) {
+        var o = {x: source.x, y: source.y};
+        return diagonal({source: o, target: o});
+      })
+      .remove();
+
+  // Stash the old positions for transition.
+  nodes.forEach(function(d) {
+    d.x0 = d.x;
+    d.y0 = d.y;
+  });
+}
+
+// Toggle children.
+function toggle(d) {
+  if (d.children) {
+    d._children = d.children;
+    d.children = null;
+  } else {
+    d.children = d._children;
+    d._children = null;
+  }
+}
+
+$('#credits').on('click', function() {
+  $('#creditsModal').css('display', 'flex');
+});
+
+$('#closeCredits').on('click', function() {
+  $('#creditsModal').hide();
+});
+
+// Close when clicking outside the modal content
+$('#creditsModal').on('click', function(e) {
+  if (e.target === this) {
+    $(this).hide();
+  }
+});
+
+// Close on Escape key
+$(document).on('keydown', function(e) {
+  if (e.key === 'Escape') {
+    $('#creditsModal').hide();
+  }
+});
