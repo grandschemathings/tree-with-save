@@ -652,13 +652,54 @@ var treeEl = document.getElementById('tree');
 var w = treeEl.clientWidth - m.left - m.right;
 var h = treeEl.clientHeight - m.top - m.bottom;
 var nodeId = 0;
+var orientation = 'left';
 
-var treeLayout = d3.tree().size([h, w]);
+var treeLayout = d3.tree();
 
-// Horizontal diagonal: x-axis is depth (d.y), y-axis is in-layer position (d.x).
 var diagonal = d3.linkHorizontal()
     .x(function(d) { return d.y; })
     .y(function(d) { return d.x; });
+
+function setTreeOrientation(direction) {
+  orientation = direction;
+  m.top = (orientation === 'top') ? 80 : 20;
+  w = treeEl.clientWidth - m.left - m.right;
+  h = treeEl.clientHeight - m.top - m.bottom;
+  if (orientation === 'left') {
+    treeLayout.size([h, w])
+        .separation(function(a, b) {
+          return a.parent === b.parent ? 1 : 1.5;
+        });
+    diagonal = d3.linkHorizontal()
+        .x(function(d) { return d.y; })
+        .y(function(d) { return d.x; });
+    document.getElementById('toggleOrientation').textContent = '↕';
+    document.getElementById('toggleOrientation').title = 'Switch to top-down layout';
+    root.x0 = h / 2;
+  } else {
+    treeLayout.size([w, h])
+        .separation(function(a, b) {
+          return a.parent === b.parent ? 2.2 : 2.2;
+        });
+    diagonal = d3.linkVertical()
+        .x(function(d) { return d.x; })
+        .y(function(d) { return d.y; });
+    document.getElementById('toggleOrientation').textContent = '↔';
+    document.getElementById('toggleOrientation').title = 'Switch to left-to-right layout';
+    root.x0 = w / 2;
+  }
+  if (typeof vis !== 'undefined') {
+    vis.attr('transform', 'translate(' + m.left + ',' + m.top + ')');
+  }
+  if (typeof svg !== 'undefined') {
+    svg.attr('width', w + m.left + m.right);
+    svg.attr('height', h + m.top + m.bottom);
+  }
+  root.y0 = 0;
+}
+
+var root = d3.hierarchy(json_data);
+setTreeOrientation(orientation);
 
 var svg = d3.select("#tree").append("svg")
     .attr("width", w + m.left + m.right)
@@ -667,13 +708,105 @@ var svg = d3.select("#tree").append("svg")
 var vis = svg.append("g")
     .attr("transform", "translate(" + m.left + "," + m.top + ")");
 
-// v7 wraps the raw data in hierarchy nodes; access fields via d.data.*
-var root = d3.hierarchy(json_data);
-root.x0 = h / 2;
-root.y0 = 0;
-
 // Tracks which node (if any) is currently search-highlighted.
 var highlightedNode = null;
+// Label color toggle state (true = alternating colors enabled in top-down)
+var labelColorsEnabled = true;
+
+// Label color presets (above = label placed above node; below = label placed below node)
+var labelPresets = [
+  { name: 'Default', above: '#666', below: '#3a7bd5' },
+  { name: 'Solarized', above: '#586e75', below: '#268bd2' },
+  { name: 'Gruvbox', above: '#3c3836', below: '#d79921' },
+  { name: 'Monochrome', above: '#222222', below: '#555555' },
+  { name: 'Pastel', above: '#6c757d', below: '#7fc8a9' },
+  { name: 'Vibrant', above: '#2b2b2b', below: '#ff6b6b' }
+];
+var currentLabelPreset = 0;
+
+// Background palettes (page, tree, header, control bg, defaultLabel color for non-top)
+var bgPresets = [
+  { name: 'Off-white', page: '#fafafa', tree: '#ffffff', header: '#333537', controls: '#f0f0f0', defaultLabel: '#111' },
+  { name: 'Light Gray', page: '#f2f3f4', tree: '#e8e9e9', header: '#333537', controls: '#e8e9e9', defaultLabel: '#111' },
+  { name: 'Neutral Gray', page: '#dfe3e5', tree: '#babdbf', header: '#333537', controls: '#e8e9e9', defaultLabel: '#111' },
+  { name: 'Warm Gray', page: '#bfc6c8', tree: '#9fa6a8', header: '#2f3133', controls: '#dcdcdc', defaultLabel: '#111' },
+  { name: 'Dark', page: '#808488', tree: '#5b6062', header: '#222', controls: '#444', defaultLabel: '#eee' },
+  { name: 'Night', page: '#1e1e1e', tree: '#2b2b2b', header: '#111', controls: '#2b2b2b', defaultLabel: '#eee' }
+];
+var currentBgPreset = 0;
+
+function getLabelColor(d) {
+  var preset = labelPresets[currentLabelPreset] || labelPresets[0];
+  if (orientation === 'top' && labelColorsEnabled) {
+    return (d.labelOffset && d.labelOffset > 0) ? preset.below : preset.above;
+  }
+  var bg = bgPresets[currentBgPreset];
+  return (bg && bg.defaultLabel) ? bg.defaultLabel : (d.data.free ? 'black' : '#999');
+}
+
+function applyLabelPreset(index) {
+  currentLabelPreset = (index + labelPresets.length) % labelPresets.length;
+  update(root);
+}
+
+function applyBgPreset(index) {
+  currentBgPreset = (index + bgPresets.length) % bgPresets.length;
+  var p = bgPresets[currentBgPreset];
+  var page = document.getElementById('page');
+  var treeEl = document.getElementById('tree');
+  var header = document.getElementById('pageHeader');
+  var controls = document.getElementById('controls');
+  if (page) page.style.backgroundColor = p.page;
+  if (treeEl) treeEl.style.backgroundColor = p.tree;
+  if (header) header.style.backgroundColor = p.header;
+  if (controls) controls.style.backgroundColor = p.controls;
+  update(root);
+}
+
+var focusNodeData = null;
+var focusNodeParentData = null;
+
+function cloneSubtree(data) {
+  return d3.hierarchy(data);
+}
+
+function makeFocusDisplayRoot() {
+  if (!focusNodeData) return root;
+  var focusTree = cloneSubtree(focusNodeData);
+  if (!focusNodeParentData) return focusTree;
+  var fakeRoot = d3.hierarchy({name: focusNodeParentData.name, __fake: true});
+  fakeRoot.children = [focusTree];
+  focusTree.parent = fakeRoot;
+  return fakeRoot;
+}
+
+function clearFocus() {
+  focusNodeData = null;
+  focusNodeParentData = null;
+  update(root);
+}
+
+function focusOnNode(node) {
+  if (!node) return;
+  if (focusNodeData === node.data) {
+    clearFocus();
+  } else {
+    focusNodeData = node.data;
+    focusNodeParentData = node.parent ? node.parent.data : null;
+    update(root);
+  }
+}
+
+function setLabelColors(enabled) {
+  labelColorsEnabled = !!enabled;
+  var btn = document.getElementById('toggleLabelColors');
+  if (btn) {
+    btn.classList.toggle('active', labelColorsEnabled);
+    btn.setAttribute('aria-pressed', labelColorsEnabled ? 'true' : 'false');
+    btn.title = labelColorsEnabled ? 'Disable alternating label colors' : 'Enable alternating label colors';
+  }
+  update(root);
+}
 
 // Toggle children: move d.children <-> d._children (our own collapsed slot).
 function toggle(d) {
@@ -759,13 +892,52 @@ $('#collapseAll').on('click', function() {
   update(root);
 });
 
+document.getElementById('toggleOrientation').addEventListener('click', function() {
+  setTreeOrientation(orientation === 'left' ? 'top' : 'left');
+  update(root);
+});
+
+var bgToggleBtn = document.getElementById('toggleBg');
+if (bgToggleBtn) {
+  bgToggleBtn.addEventListener('click', function() {
+    applyBgPreset(currentBgPreset + 1);
+  });
+}
+
+var colorToggleBtn = document.getElementById('toggleLabelColors');
+if (colorToggleBtn) {
+  colorToggleBtn.addEventListener('click', function() {
+    // cycle through presets when color mode is enabled
+    if (!labelColorsEnabled) {
+      setLabelColors(true);
+    } else {
+      applyLabelPreset(currentLabelPreset + 1);
+    }
+  });
+  // long-press (or shift-click) to cycle backgrounds too
+}
+
+// initialize UI state
+applyBgPreset(currentBgPreset);
+setLabelColors(labelColorsEnabled);
+
 var resizeTimer;
 $(window).on('resize', function() {
   clearTimeout(resizeTimer);
   resizeTimer = setTimeout(function() {
     w = treeEl.clientWidth - m.left - m.right;
     h = treeEl.clientHeight - m.top - m.bottom;
-    treeLayout.size([h, w]);
+    if (orientation === 'left') {
+      treeLayout.size([h, w])
+          .separation(function(a, b) {
+            return a.parent === b.parent ? 1 : 1.5;
+          });
+    } else {
+      treeLayout.size([w, h])
+          .separation(function(a, b) {
+            return a.parent === b.parent ? 2.2 : 2.2;
+          });
+    }
     svg.attr('height', h + m.top + m.bottom);
     update(root);
   }, 150);
@@ -860,17 +1032,42 @@ $('#searchInput').on('keydown', function(e) {
 function update(source, duration) {
   if (duration === undefined) duration = 500;
 
+  function coordX(d) {
+    return orientation === 'left' ? d.y : d.x;
+  }
+  function coordY(d) {
+    return orientation === 'left' ? d.x : d.y;
+  }
+
+  var displayRoot = focusNodeData ? makeFocusDisplayRoot() : root;
+  if (!source || (focusNodeData && source === root)) source = displayRoot;
+  displayRoot.x0 = orientation === 'left' ? h / 2 : w / 2;
+  displayRoot.y0 = 0;
+
   // Recompute layout. v7 mutates the hierarchy in place, setting x/y on each node.
-  treeLayout(root);
-  var nodes = root.descendants();
-  var links = root.links();
+  treeLayout(displayRoot);
+  var nodes = displayRoot.descendants();
+  var links = displayRoot.links();
+
+  var labelSideIndex = {};
+  var labelMargin = 8; // extra spacing to reduce collisions in top-down mode
+  nodes.forEach(function(d) {
+    if (orientation !== 'top') {
+      d.labelOffset = 0;
+      return;
+    }
+    labelSideIndex[d.depth] = (labelSideIndex[d.depth] || 0) + 1;
+    // alternate above/below and apply additional margin
+    d.labelOffset = (labelSideIndex[d.depth] % 2 === 0) ? (18 + labelMargin) : (-12 - labelMargin);
+  });
 
   // Normalize for fixed-depth.
   nodes.forEach(function(d) { d.y = d.depth * 180; });
 
-  // Grow the SVG horizontally to fit content; #tree scrolls when narrower.
-  var maxY = d3.max(nodes, function(d) { return d.y; }) || 0;
-  svg.attr("width", Math.max(treeEl.clientWidth, maxY + m.left + m.right));
+  var maxPrimary = d3.max(nodes, function(d) { return coordX(d); }) || 0;
+  var maxSecondary = d3.max(nodes, function(d) { return coordY(d); }) || 0;
+  svg.attr("width", Math.max(treeEl.clientWidth, maxPrimary + m.left + m.right));
+  svg.attr("height", Math.max(treeEl.clientHeight, maxSecondary + m.top + m.bottom));
 
   // ============ NODES ============
   var node = vis.selectAll("g.node")
@@ -879,15 +1076,22 @@ function update(source, duration) {
   // Enter any new nodes at the parent's previous position.
   var nodeEnter = node.enter().append("g")
       .attr("class", "node")
-      .attr("transform", function(d) { return "translate(" + source.y0 + "," + source.x0 + ")"; })
+      .attr("transform", function(d) { return "translate(" + coordX(source) + "," + coordY(source) + ")"; })
       .on("click", function(event, d) {
+        if (event.ctrlKey || event.metaKey) {
+          event.preventDefault();
+          event.stopPropagation();
+          focusOnNode(d);
+          return;
+        }
         toggle(d);
         update(d, event.altKey ? 5000 : 500);
       });
 
   nodeEnter.append("circle")
       .attr("r", 1e-6)
-      .style("fill", function(d) { return d._children ? "lightsteelblue" : "#fff"; });
+      .style("fill", function(d) { return d.data.__fake ? "none" : (d._children ? "lightsteelblue" : "#fff"); })
+      .style("display", function(d) { return d.data.__fake ? "none" : null; });
 
   // Optional per-node icon (any data node with an `icon` field).
   nodeEnter.filter(function(d) { return d.data.icon; })
@@ -902,12 +1106,19 @@ function update(source, duration) {
       .attr("href", function(d) { return d.data.url; })
       .attr("target", "_blank")
       .append("text")
-      .attr("x", function(d) { return d.children || d._children ? -10 : 10; })
+      .attr("x", function(d) {
+        if (orientation === 'top') return 0;
+        return d.children || d._children ? -10 : 10;
+      })
+      .attr("y", function(d) { return d.labelOffset; })
       .attr("dy", ".35em")
-      .attr("text-anchor", function(d) { return d.children || d._children ? "end" : "start"; })
-      .text(function(d) { return d.data.name; })
-      .style("fill", function(d) { return d.data.free ? "black" : "#999"; })
-      .style("fill-opacity", 1e-6);
+      .attr("text-anchor", function(d) {
+        return orientation === 'top' ? 'middle' : (d.children || d._children ? 'end' : 'start');
+      })
+      .text(function(d) { return d.data.__fake ? '' : d.data.name; })
+      .style("fill", function(d) { return d.data.__fake ? 'none' : getLabelColor(d); })
+      .style("fill-opacity", function(d) { return d.data.__fake ? 0 : 1e-6; })
+      .style("font-size", function() { return orientation === 'top' ? '10px' : '12px'; });
 
   // Search-highlight backdrop; sized in the each() below and hidden when not active.
   nodeEnter.insert("rect", "a")
@@ -922,7 +1133,7 @@ function update(source, duration) {
 
   nodeAll.transition()
       .duration(duration)
-      .attr("transform", function(d) { return "translate(" + d.y + "," + d.x + ")"; });
+      .attr("transform", function(d) { return "translate(" + coordX(d) + "," + coordY(d) + ")"; });
 
   nodeAll.select("circle")
       .transition()
@@ -933,6 +1144,16 @@ function update(source, duration) {
   nodeAll.select("text")
       .transition()
       .duration(duration)
+      .attr("x", function(d) {
+        if (orientation === 'top') return 0;
+        return d.children || d._children ? -10 : 10;
+      })
+      .attr("y", function(d) { return d.labelOffset || 0; })
+      .attr("text-anchor", function(d) {
+        return orientation === 'top' ? 'middle' : (d.children || d._children ? 'end' : 'start');
+      })
+      .style("font-size", function() { return orientation === 'top' ? '10px' : '12px'; })
+      .style("fill", function(d) { return getLabelColor(d); })
       .style("fill-opacity", 1);
 
   // Size + show/hide the search-highlight backdrop per node.
@@ -956,7 +1177,7 @@ function update(source, duration) {
   // Transition exiting nodes to the parent's new position.
   var nodeExit = node.exit().transition()
       .duration(duration)
-      .attr("transform", function(d) { return "translate(" + source.y + "," + source.x + ")"; })
+      .attr("transform", function(d) { return "translate(" + coordX(source) + "," + coordY(source) + ")"; })
       .remove();
 
   nodeExit.select("circle")

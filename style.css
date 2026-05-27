@@ -30,6 +30,35 @@ html, body {
   align-items: center;
   gap: 6px;
 }
+#controls .icon-button {
+  width: 34px;
+  min-width: 34px;
+  height: 34px;
+  padding: 0;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  border: 1px solid #bbb;
+  background: white;
+  cursor: pointer;
+}
+#controls .icon-button:hover {
+  background: #f0f0f0;
+}
+#controls .icon-button:focus {
+  outline: 2px solid #5b9dd9;
+  outline-offset: 1px;
+}
+#controls .icon-button.active {
+  background: #e8f1ff;
+  border-color: #9fc0ff;
+}
+#controls .icon-button[aria-pressed="true"] {
+  background: #e8f1ff;
+  border-color: #9fc0ff;
+}
 #searchInput {
   margin-left: 12px;
   padding: 4px 8px;
